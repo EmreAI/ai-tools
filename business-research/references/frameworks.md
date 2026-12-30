@@ -9,6 +9,23 @@ Two habits apply to every framework.
 
 When sources conflict, prefer them in this order. Audited annual reports and filings, then investor presentations and earnings calls, then official statistics and regulators, then industry reports, then press checked against a primary source.
 
+## 0. Strategy and decision analysis
+
+For questions like "analyse the strategy of X", "why did X decide Y", "evaluate X's market strategy". The goal is to explain decisions, not to list events.
+
+1. Starting position. Market situation, the company's position and financial condition before the decision, with numbers.
+2. The decisions. A dated timeline of the key strategic moves, each with what was decided, by whom and the official rationale (quotes from management, earnings calls, investor presentations).
+3. Options not taken. What realistic alternatives existed at each decision point, and what analysts or competitors did instead.
+4. Drivers behind the decisions. Financial targets, competitive pressure, technology, regulation, internal changes (leadership, M&A).
+5. Results. Measurable outcomes after each decision, segment financials, market share, customer metrics, compared with what was promised.
+6. Competitor strategies and reactions. How the main rivals are positioned, how they responded, and how their results compare. One sub-question per major competitor in Deep dive.
+7. Business model economics. How the company actually makes money in this area and how the decisions changed that (pricing, subscriptions, margins, cannibalisation).
+8. Assessment. What worked, what did not, why, and what the decision pattern says about the strategy going forward.
+
+Best sources are investor relations material (annual reports, earnings releases, call transcripts, investor days), official press releases, competition authority decisions, and reputable press for the timeline. If academic sources are selected, look for research on the strategic mechanism at stake (for example platform exclusivity, bundling, vertical integration).
+
+The synthesis for this framework is a decision table with one row per decision and the columns decision, date, rationale, alternatives, outcome, verdict.
+
 ## 1. Market overview and market sizing
 
 1. How is the market defined (product scope, geography, customer type)?

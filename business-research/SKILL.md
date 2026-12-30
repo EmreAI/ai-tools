@@ -1,118 +1,93 @@
 ---
 name: business-research
-description: Source-first business research for market, company and industry analysis or literature reviews. Prioritises accessible primary sources, checks key claims, and identifies useful licensed databases, including Nova SBE resources.
+description: Source-first research for business school projects, reports, cases and presentations. Use for strategy and decision analysis, market sizing, market entry, company or competitor analysis, industry overviews, business concept validation and literature reviews. Searches primary sources and leading business press first, asks the user for the few paywalled articles worth having, and has a proof agent check every number in the finished report against its source. Includes optional Nova SBE library lookups. Triggers on "research", "find sources", "market analysis", "analyse company X", "strategy of X", "data for my report".
 ---
 
 # Business Research
 
-Source-first business research that prioritises accessible primary sources, traces findings to evidence and helps users identify relevant licensed databases, including Nova SBE library resources.
+Research a demanding professor or a consulting partner would accept. The user wants depth, primary sources and clickable evidence, with little work on their side. Write in the user's language.
 
 ## Core rules
 
-1. **Open sources first.** Everything the agent can reach itself (tier A) is searched before anything is handed to the user. Licensed databases (tier B) come last, as a short task list.
-2. **Primary over secondary.** An annual report beats an article about the annual report. An official statistic beats a blog quoting it. Statista and Wikipedia are signposts to the original, never the final citation.
-3. **Every number has a source, a date and a unit.** Estimates are marked [E]. A number the agent could not trace to a source does not go in the output.
-4. **Never guess a URL or a DOI.** Links come from search or fetch results only.
-5. **Never bypass access.** No passwords, no logging in for the user, no paywall workarounds, no mirrors of blocked pages. If a page is unreachable, say so and offer the next best source.
-6. **No filler.** No generic intros, no "in today's fast-paced world", no restating the question. Findings first.
+1. **Primary over secondary.** Trace every number found in press or on a blog to its original (annual report, filing, earnings release, official statistic) and cite that. If the original cannot be found, cite the secondary source and say so.
+2. **Every claim carries a link** to the exact page or PDF it comes from, never to a homepage. Links come from search or fetch results only. Never guess a URL or a DOI.
+3. **Every number has a date and a unit.** Mark estimates and your own calculations [E] and show the calculation. Drop a number without a source.
+4. **Read before you cite.** Open the page or PDF. Search snippets are not evidence.
+5. **Respect access.** No passwords, no paywall workarounds, no caches or mirrors. Paywalled articles come from the user (step 4).
+6. **No filler.** Explain what the numbers mean, but skip generic intros.
 
-## Step 1. Understand, then ask once
+## Step 1. Ask once
 
-Read the request and infer three things. The research type (see `references/frameworks.md`), the purpose (assignment, report, case, thesis, personal question) and the geography and time frame.
+Infer the research type, purpose, geography and time frame from the request. Then ask one round of questions, with a question tool such as AskUserQuestion if there is one. Skip what the user already said.
 
-Then ask **one round** of questions with the AskUserQuestion tool. If that tool is not available, ask the same thing as a short plain-text checklist. Never ask a second round unless an answer contradicts the request.
+1. Multi-select. "Which kinds of sources do you want?" Data and statistics. Company sources. News and business press. Academic papers.
+2. "How deep should this go?" Quick scan, Project (recommended) or Deep dive.
+3. Multi-select. "What can you log in to? I can then ask you for specific articles that I can't open myself." Nova SBE library. Another university library. Newspaper subscriptions (which ones?). Nothing.
 
-Question 1, multi-select, always asked. "Which kinds of sources do you want?"
-- Data and statistics (official statistics, market data)
-- Company sources (annual reports, investor presentations, filings)
-- Academic papers
-- News and business press
+If the user skips the questions, use all source types except academic papers, Project depth and no logins.
 
-Industry and consulting reports are included automatically when data or company sources are chosen.
-
-Question 2, single-select, always asked. "How deep should this go?"
-- Project (recommended). Full sub-question breakdown, 25 to 40 searches, independent check of key numbers.
-- Quick scan. Main question only, about 10 searches, no separate check.
-- Deep dive. Everything in Project plus more sources per sub-question and an outline you approve first.
-
-Question 3, single-select, only if the user has not said it already. "Which library access do you have?"
-- Nova SBE
-- Another university
-- None
-
-If the user says "just go" or skips the questions, use all four source types, Project depth and no library access.
+| | Quick scan | Project | Deep dive |
+|---|---|---|---|
+| Sub-questions | 2 to 3 | 5 to 7 | 8 to 12 |
+| Searches in total | about 10 | 30 to 50 | 80 to 120 |
+| Sources per sub-question | 2 | 3 to 5, at least 2 primary | 6 to 10, at least 4 primary |
 
 ## Step 2. Plan
 
-1. Pick the matching framework in `references/frameworks.md`. Frameworks are guidelines. Drop sub-questions that do not matter for this request and add ones that do.
-2. Write 4 to 7 sub-questions. For each, note which source types answer it best.
-3. Show the plan to the user in at most six lines, then start. Only in Deep dive mode wait for approval.
+Pick the framework that fits from `references/frameworks.md` and adapt it. Write the sub-questions and note for each one which primary sources must be checked. Show the plan in at most eight lines and start. Only a Deep dive waits for approval.
 
-## Step 3. Search tier A
+## Step 3. Search in this order
 
-Use `references/open-sources.md` for where to look. For each sub-question, in this order.
+Do the research yourself, one sub-question at a time. Use research subagents only if the user asks for them.
 
-1. Official and primary sources (statistics offices, regulators, company filings and investor relations pages).
-2. Academic sources, if selected. Use a connected scholarly connector (Consensus, Scite, Elicit, SciSpace) when one is available, otherwise the open scholarly indexes listed in open-sources.md.
-3. Reputable press and institutional research, if selected.
+Read `references/open-sources.md` first. For each sub-question, go down the list and move on only when a level has nothing more to give.
 
-Working rules.
-- Short, specific queries. Use `site:` filters for known high-quality domains. Each query must differ meaningfully from the last.
-- Fetch the actual page or PDF before using a number. Search snippets are not evidence.
-- Keep an evidence ledger while working. One line per claim with the claim, value, source, publication date, URL, tier and whether the page was actually read.
-- When two sources disagree, keep both, note the difference and prefer the more primary one.
-- Market research press releases that announce a market "will reach $X billion by 2032" (typical of paid report vendors) are low reliability. Use them only if nothing better exists and label them as such.
+1. **Primary sources.** Investor relations pages, filings, regulators, statistics offices. Academic papers, if selected.
+2. **Leading press**, if selected. Search the outlets in open-sources.md by name or with a domain filter before any open search.
+3. **Open web.** Consulting reports, industry associations, trade press. Blogs, SEO pages, Statista and Wikipedia only point to an original and are never cited.
 
-### Dead or blocked pages
+Keep notes while you work. One line per fact with value, unit, date, URL and the passage that supports it. When sources disagree, keep both and prefer the more primary one. A sub-question is done when it has its minimum sources, or when three searches in a row add nothing new.
 
-If a fetch fails, try once to find the same document on the publisher's own site or as a PDF from the original organisation. If that fails too, record it as unreachable and move on. Do not retry the same URL, do not use caches or mirrors.
+## Step 4. Ask for articles
 
-### Stop rule
+Many leading newspapers block AI agents, so their best articles will be missing from your results. After the first pass over all sub-questions, send the user a short list of the 3 to 5 articles that would improve the report most. For each one give
 
-A sub-question is done when two independent good sources support the answer, or when three consecutive searches add nothing new. Stop the whole search when every sub-question is done or the budget is reached.
+- outlet, headline, date and link, if a source you read names the article. Otherwise a filled-in search link from open-sources.md. Never invent a headline.
+- which gap it closes, in one sentence.
+- how to get in, using the logins from step 1. For Nova SBE see `references/nova-sources.md`.
 
-| Depth | Search budget | Sources per sub-question |
-|---|---|---|
-| Quick scan | about 10 | 1 to 2 |
-| Project | 25 to 40 | 2 to 3 |
-| Deep dive | up to 60 | 3 to 5 |
+Offer two ways: the user uploads the PDF or pastes the text, or, if you can control the user's own browser, the user logs in and you read the listed articles there. Open only those articles, never download in bulk and never type credentials.
 
-## Step 4. Tier B handoff
+Keep researching without waiting. Use what arrives before the report is done, and list the rest at the end of the report. If no article would clearly help, skip this step.
 
-If the user has library access, read `references/nova-sources.md` (Nova SBE) or use general knowledge of common university databases. Pick only the databases that would clearly improve a sub-question tier A could not answer well.
+## Step 5. Write the report
 
-Each handoff task contains the database, the direct library link, the exact search terms, which file to export and why it matters. Maximum five tasks, ranked by value. If tier A already answered everything well, say so and give no tasks.
+Write the full report to a file first. It is a draft until step 6 is done.
 
-### Browser use
+1. **Bottom line.** Five to eight sentences that answer the main question.
+2. **Findings by sub-question.** Facts with numbers, what they mean, a confidence tag, and a table wherever figures are compared. Every paragraph, bullet and table row ends with its source, as in `([Microsoft, Annual Report FY2026, 30.07.2026](https://...))`.
+3. **Synthesis.** The analysis across sub-questions, built on the framework.
+4. **Counter-evidence.** The strongest arguments against the main conclusion. Search for them on purpose in Project and Deep dive.
+5. **Gaps.** What could not be answered and why, plus the articles from step 4 that are still missing.
+6. **University databases.** Only if the user has access and a database would clearly close a gap. At most five lookups with login link, search terms and what to export. For Nova SBE use `references/nova-sources.md`.
+7. **Sources.** Grouped into primary, secondary and estimates.
 
-Only if the user explicitly asks the agent to look inside a licensed database with the browser and has logged in themselves.
-- One specific lookup per task, never bulk extraction. University licenses usually forbid automated extraction.
-- Stop after about five minutes or ten actions per site, or immediately if the page does not load. Report what was found and hand the rest to the user.
-- Never type credentials. Never accept terms on the user's behalf.
+Confidence is high with two independent primary sources, medium with one primary or several secondary sources, low with a single secondary source or an estimate.
 
-## Step 5. Independent check
+## Step 6. Proof the finished report
 
-In Project and Deep dive mode, if the Agent tool is available, start one verification subagent. Give it only the 5 to 10 load-bearing claims from the ledger (claim, value, cited URL), not the draft and not the reasoning. Its job is to open each source and return for every claim one of supported, partly supported, not supported or source unreachable, with the exact passage.
+Every report goes through this step, at every depth. Start one proof agent with the brief in `references/proof-agent.md`. Use the strongest model available, for example Opus in Claude Code. It reads the finished report as a hostile critic and checks every number, date, quote and named fact against its source.
 
-Fix or remove anything not supported. Without the Agent tool, re-open the top five sources yourself before writing.
+1. Correct every finding in the report. Fix the value, replace the source, soften the claim or delete it. If a corrected number supports a conclusion, revise the conclusion too.
+2. Send the same agent the corrected passages for one second check.
+3. Remove whatever is still unconfirmed, or move it to Gaps and say that it is unconfirmed.
 
-## Step 6. Output
+If you cannot start an agent, take the critic's role yourself. Go through the brief line by line and open every source again.
 
-Prepare a well-structured written report. When file creation is available, deliver it as an editable Word document (.docx) by default and provide a short summary in the chat. Respect a different format or chat-only delivery if the user requests it. If document creation is unavailable, deliver the full report in the chat and explain that no file could be created. Place citations immediately after each source-dependent claim or paragraph, so readers can trace the evidence; clearly distinguish analysis and assumptions from sourced facts.
+## Step 7. Deliver
 
-1. **Bottom line.** Three to five sentences answering the main question.
-2. **Findings by sub-question.** Each with the key facts, inline citations and a confidence tag. High means two or more independent primary sources. Medium means one primary or several secondary sources. Low means a single secondary source or an estimate.
-3. **Gaps.** What could not be answered with open sources and why.
-4. **Your part.** The tier B tasks from Step 4.
-5. **Papers to read.** Title, authors, year, DOI link and a free legal version if one exists. Only if academic sources were selected.
-6. **Sources.** Grouped by tier, every entry with organisation, document, date and link.
+Deliver the checked report as a document the user can open. Use an artifact or online document if available, otherwise a Word file, otherwise Markdown. Respect any format the user names.
 
-Citation format in the text is [Organisation, Document, Date], for example [Eurostat, Household consumption by purpose, 2025].
+In the chat, give two or three sentences with the answer, then the result of the proof, for example "64 facts checked, 5 corrected, 2 removed". Report only counts the proof agent returned. If you did the check yourself, say so.
 
-**Evidence ledger appendix.** Add the evidence ledger as the report's last section, as a table with one row per claim: claim, value, unit, period, source, confidence. It keeps the exact numbers available for later work.
-
-**Presentation handoff.** If the research is for a presentation, or the user asks for slides, end the chat summary by offering to build a deck from the report with the business-presentation skill. That skill takes over the ledger, the sources and the confidence tags, and turns the Gaps section into placeholders.
-
-## Step 7. Round two
-
-When the user uploads exports from tier B databases, read them, add the new facts to the ledger, recheck any finding they contradict and deliver an updated version that marks what changed.
+When the user later sends articles or database exports, update the affected findings, proof the changed passages and say what changed.

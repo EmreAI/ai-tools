@@ -1,113 +1,52 @@
-# Nova SBE research sources
+# Nova SBE library licenses
 
-Tier B reference for Nova SBE students. Load it only after tier A search (open-sources.md) is done and only for sub-questions that tier A could not answer well.
+For Nova SBE students. Use the News table for the article list in step 4 of the skill. Use the databases at the end of the report, only for gaps a licensed source would clearly close and with at most five tasks.
 
-## Access routes
+All links below go through the Nova login (OpenAthens). The student signs in once with the Nova account and lands in the database. Never ask for passwords and never log in on the student's behalf.
 
-| Code | Meaning | What the student does |
-|---|---|---|
-| A | Open source, the agent fetches it directly | Nothing |
-| B | Licensed, student logs in and exports | Opens the link, searches the given terms, downloads the named file, uploads it to the chat |
-| C | Licensed, the library lists on-campus access | Check the library page for current access options before suggesting a lookup |
-| T | Licensed, only on campus terminals, desktop software or the Social Sciences DataLab | Same as B, but on a Nova machine or via the DataLab |
+Only online databases are listed. Terminal and on-campus resources (Bloomberg, LSEG Workspace, Datastream, SDC, DataLab datasets) are never suggested.
 
-Never ask for passwords. Never log in on the student's behalf. Every B, C or T task names the database, the exact link, the search terms and the file to export.
+## Deep links into a search
 
-Use the library page to check the current access route for each licensed database; login and off-campus availability vary. General off-campus guidance: https://library.novasbe.unl.pt/off-campus-access/
+Many publishers accept the Nova OpenAthens redirector in front of any page, including a search results page or a DOI. Pattern.
 
-## Routing by question type
+`https://go.openathens.net/redirector/novasbe.unl.pt?url=` followed by the URL-encoded target page.
 
-| Question type | First | Then | Fallback |
-|---|---|---|---|
-| Market size, consumer market, category trends | Euromonitor Passport (B) | GlobalData Explorer (B), Eurostat (A) | Statista as signpost only (B) |
-| Industry structure, competitors, SWOT | GlobalData Explorer (B) | Company annual reports (A), Orbis (B) | Business Source Ultimate (B) |
-| Single company, listed | Annual report and investor presentation on the company IR site (A) | Orbis (B), Bloomberg or LSEG (T) | Business press via ProQuest (B) |
-| Single company, private | Orbis (B) | Sabi for PT and ES (C) | Press, company website (A) |
-| Portuguese market or company | INE, Pordata, GEE (A) | Sabi (C) | Expresso (B) |
-| E-commerce players | eCommerceDB (B) | Company reports (A) | GlobalData (B) |
-| Marketing, campaigns, advertising | WARC (B) | Business Source Ultimate (B) | Company cases (A) |
-| Macro, country comparison | Eurostat, World Bank, IMF, OECD (A) | AMECO, UN Data (A) | DSI All That Stats (B) |
-| VC, startups, private markets | PitchBook (T, DataLab) | Orbis (B) | Press (A) |
-| Deals, M&A | SDC via LSEG Workspace (T) | Press (A) | Orbis (B) |
-| Academic theory, literature review | Business Source Ultimate, ScienceDirect, JSTOR (B) | SSRN, NBER, EconPapers (A) | Scopus, Web of Science to find papers (B) |
-| Labour market, workforce | Revelio Labs (T, DataLab) | Eurostat, INE (A) | Press (A) |
+Use it to hand the student a link that opens the search already filled in, where the database has a search URL listed below. For a specific paper, use the redirector with `https://doi.org/[DOI]`. If a deep link might not work, also give the plain login link and the search terms.
 
 ## Databases
 
-### Market and industry
-
-| Database | Use for | Fit | Route | Link |
-|---|---|---|---|---|
-| Euromonitor Passport | Consumer markets, 28 industries, 80 countries, market sizes, forecasts | Very high | B | https://library.novasbe.unl.pt/databases/euromonitor-international/ |
-| GlobalData Explorer (MarketLine) | Industry profiles, company profiles, SWOTs, 22 sectors | Very high | B | https://library.novasbe.unl.pt/databases/marketline/ |
-| eCommerceDB | 20,000 online stores, revenue, competitors, KPIs | High for e-commerce | B | https://library.novasbe.unl.pt/databases/ecommercedb/ |
-| WARC | Marketing and advertising cases, effectiveness data | High for marketing | B | https://library.novasbe.unl.pt/databases/warc/ |
-| Statista | Single statistics | Signpost only, cite the original source it names | B | https://library.novasbe.unl.pt/databases/statista/ |
-
-### Companies and finance
-
-| Database | Use for | Fit | Route | Link |
-|---|---|---|---|---|
-| Orbis | Company data worldwide incl. private firms, ownership, financials | Very high | B | https://library.novasbe.unl.pt/databases/orbis/ |
-| Sabi | 900,000 Portuguese and 2.9m Spanish companies | Very high for Iberia | C, on-campus access listed | https://library.novasbe.unl.pt/databases/sabi/ |
-| Bloomberg | Prices, fundamentals, analyst forecasts, news | High for finance | T | https://library.novasbe.unl.pt/bloomberg/ |
-| LSEG Workspace | Financial data, news, deals | High for finance | T | https://library.novasbe.unl.pt/refinitiv/ |
-| Datastream | Long time series, Worldscope fundamentals | Medium | T | https://library.novasbe.unl.pt/databases/datastream/ |
-| SDC | M&A and new issues | High for deals | T | https://library.novasbe.unl.pt/databases/sdc-platinum/ |
-| WRDS (Compustat, CRSP, I/B/E/S, Execucomp) | Academic finance datasets | Medium, for data analysis projects | B, own WRDS account needed | https://library.novasbe.unl.pt/databases/wrds/ |
-| PitchBook | VC, PE, M&A, valuations | High but slow access | T, DataLab | https://library.novasbe.unl.pt/databases/pitchbook/ |
-| Revelio Labs | Workforce and hiring data | Medium | T, DataLab | https://library.novasbe.unl.pt/databases/revelio-labs/ |
-| Dewey, NETS, NielsenIQ | Raw research datasets | Low for normal coursework | T | https://library.novasbe.unl.pt/a-to-z-list/ |
-
-### Macro and country data
-
-| Database | Use for | Fit | Route | Link |
-|---|---|---|---|---|
-| Eurostat | EU statistics | Very high | A | https://ec.europa.eu/eurostat |
-| AMECO | EU macro series | High | A | https://library.novasbe.unl.pt/databases/ameco/ |
-| World Bank Data | Development and country indicators | Very high | A | https://data.worldbank.org |
-| IMF | Macro, financial statistics | High | A | https://library.novasbe.unl.pt/databases/imf/ |
-| OECD iLibrary | OECD publications and data | High | A, some B | https://library.novasbe.unl.pt/databases/oecd-ilibrary/ |
-| UN Data | Socioeconomic data, 274 countries | Medium | A | https://library.novasbe.unl.pt/databases/un-data/ |
-| INE | Portuguese official statistics | Very high for PT | A | https://library.novasbe.unl.pt/databases/ine/ |
-| Pordata | Portugal in figures | Very high for PT | A | https://library.novasbe.unl.pt/databases/pordata/ |
-| GEE | Portuguese economic indicators | High for PT | A | https://library.novasbe.unl.pt/databases/gee-office-for-strategy-and-studies-of-the-portuguese-ministry-of-economics/ |
-| BACH | Aggregated balance sheets of European firms | Medium | A | https://library.novasbe.unl.pt/databases/bach-bank-for-the-accounts-of-companies-harmonized/ |
-| DSI All That Stats | Bundled OECD, EU, IMF data | Medium, originals are open | B | https://library.novasbe.unl.pt/databases/dsi-all-that-stats/ |
-
-### Literature, news and cases
-
-| Database | Use for | Fit | Route | Link |
-|---|---|---|---|---|
-| Nova SBE Discovery | One search across most licensed full texts | Very high as entry point | B | https://library.novasbe.unl.pt/databases/nova-sbe-discovery/ |
-| Business Source Ultimate | Business journals and trade press | High | B | https://library.novasbe.unl.pt/databases/business-source-ultimate/ |
-| ProQuest Central | Journals, newspapers, dissertations | High | B | https://library.novasbe.unl.pt/databases/proquest-central/ |
-| ScienceDirect, Emerald, JSTOR, Sage, Wiley, Taylor and Francis, SpringerLink | Peer-reviewed papers | High for theory sections | B, abstracts often A | https://library.novasbe.unl.pt/a-to-z-list/ |
-| SSRN | Working papers in economics and finance | High | A | https://library.novasbe.unl.pt/databases/ssrn/ |
-| NBER | Economics working papers | High | A, full access with novasbe.pt account | https://library.novasbe.unl.pt/databases/national-bureau-of-economic-research/ |
-| EconPapers (RePEc) | Economics papers | Medium | A | https://library.novasbe.unl.pt/databases/econpapers/ |
-| Scopus, Web of Science | Finding papers, citation counts | Medium, search tool only | B | https://library.novasbe.unl.pt/databases/scopus/ |
-| Nova SBE Cases and Working Papers | Nova case studies and faculty research | Medium | A or B | https://library.novasbe.unl.pt/nova-sbe-cases/ |
-| Expresso | Portuguese business news | Medium for PT | B | https://library.novasbe.unl.pt/databases/expresso/ |
-
-### News licenses
-
-| Source | Use for | Route | How to access |
+| Database | Use for | Login link | Search deep link target (to be URL-encoded after the redirector) |
 |---|---|---|---|
-| Financial Times | Global business news, 7 years of archive | B | Create an FT account with the Nova email and use SSO sign-in, see https://library.novasbe.unl.pt/business-economics-news/ |
-| PressReader | Over 7,000 newspapers and magazines worldwide, unlimited downloads | B | pressreader.com, sign in via "Library or Group", choose Nova SBE, log in through OpenAthens |
-| The Economist | Analysis and background | B | Online via ProQuest Central, print copies in the library |
-| Harvard Business Review | Management articles and cases | B | Via Business Source Ultimate |
-| Jornal Económico | Portuguese business news | B | On campus via the @OFFICE button, off campus via PressReader |
+| Euromonitor Passport | Consumer markets, market sizes, forecasts, 80 countries | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.portal.euromonitor.com | none, give search terms |
+| GlobalData Explorer (MarketLine) | Industry profiles with Five Forces, company profiles, SWOTs | https://go.openathens.net/redirector/novasbe.unl.pt?url=https://login.globaldata.com/login/iplogin?ReferrerIC=exp | none, give search terms |
+| eCommerceDB | Online stores, revenues, competitors | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.ecommercedb.com%2F | none, give search terms |
+| WARC | Marketing and advertising cases, effectiveness data | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.warc.com%2F | none, give search terms |
+| Orbis | Company financials incl. private firms, ownership | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Forbis.bvdinfo.com%2Fip | none, give company name |
+| Sabi | Portuguese and Spanish companies | https://authenticate.bvdep.com/oa-sabiinforma/Shibboleth.sso/Login?entityID=https://idp.novasbe.unl.pt/openathens&target=https%3A%2F%2Fauthenticate.bvdep.com%2Foa-sabiinforma | none, give company name |
+| Statista | Signpost only, cite the original source it names | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.statista.com | https://www.statista.com/search/?q=[terms] |
+| DSI All That Stats | Bundled OECD, EU, IMF series | https://go.openathens.net/redirector/novasbe.unl.pt?url=http%3A%2F%2Fwww.allthatstats.com%2Fen%2F | none |
+| Nova SBE Discovery | One search across most licensed journals, trade press and HBR | https://search.ebscohost.com/login.aspx?authtype=sso&custid=s1020420&groupid=main&profile=eds | add `&direct=true&bquery=[terms]` to the login link |
+| ProQuest Central | Journals, newspapers, The Economist online | https://www.proquest.com/?accountid=208333 | none, off campus choose "Log in through your library" |
+| ScienceDirect | Peer-reviewed papers (Elsevier) | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.sciencedirect.com%2F | https://www.sciencedirect.com/search?qs=[terms] |
+| JSTOR | Older and classic papers, moving wall of 3 to 5 years | https://go.openathens.net/redirector/novasbe.unl.pt?url=http%3A%2F%2Fwww.jstor.org%2F | https://www.jstor.org/action/doBasicSearch?Query=[terms] |
+| Emerald | Management, marketing, operations journals | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.emerald.com%2Finsight%2F | https://www.emerald.com/insight/search?q=[terms] |
+| Scopus | Finding papers, citation counts | https://go.openathens.net/redirector/novasbe.unl.pt?url=https%3A%2F%2Fwww.scopus.com | none, give search terms |
+| Web of Science | Finding papers, citation counts | http://www.webofknowledge.com/?auth=ShibbolethIdPForm&entityID=https://idp.novasbe.unl.pt/openathens&target=https%253A%252F%252Fwww.webofknowledge.com%252F%253FDestApp%253DWOS&ShibFederation=OpenAthensFederation&DestApp=WOS | none, give search terms |
+| WRDS | Compustat, CRSP and other finance datasets, only for data analysis projects | https://wrds-www.wharton.upenn.edu/login/ | Needs a one-time registration with the Nova email and verification |
 
-For a paywalled article found in tier A search, hand the user the exact headline, outlet and date so they can open it through these licenses.
+## News
 
-## Not useful for business coursework
+| Source | Use for | Access |
+|---|---|---|
+| Financial Times | Business news, 7 years of archive | One-time setup, create an FT account with the Nova email and use SSO sign-in (instructions https://library.novasbe.unl.pt/business-economics-news/). Then search at https://www.ft.com/search?q=[terms] |
+| PressReader | Over 7,000 newspapers and magazines, incl. Jornal Económico | pressreader.com, sign in via "Library or Group", choose Nova SBE, log in through OpenAthens |
+| The Economist | Analysis and background | Via ProQuest Central, search the article title |
+| Harvard Business Review | Management articles | Via Nova SBE Discovery, search the article title |
 
-ACS, AIP, IOP, Royal Society of Chemistry, IEEE Xplore, PsycINFO, PsycARTICLES, OECD Health Data, SHARE, WHO, EU Law Live (law students only), UNWTO and Greenleaf only for tourism or sustainability topics.
+For any other newspaper, such as the New York Times or the Wall Street Journal, search the title in PressReader and ProQuest Central first. Coverage varies, so do not promise that it is there.
 
-## Rules for papers
+## How to write a task
 
-1. Give the DOI link, never a guessed URL.
-2. Check for a free legal version first (author page, SSRN, institutional repository) and link it.
-3. If none exists, point to Nova SBE Discovery with the exact title as search term.
+**[Database]** ([login link](...))
+Search for "[exact terms]". Open [which report or view]. Export [file type and content]. This closes [which gap in the report].

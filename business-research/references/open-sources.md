@@ -1,4 +1,4 @@
-# Open sources (tier A)
+# Open sources
 
 High-quality sources the agent can reach without a login. Search with `site:` filters where a domain is given. Fetch the page or PDF before using a figure.
 
@@ -10,6 +10,17 @@ High-quality sources the agent can reach without a login. Search with `site:` fi
 | 2 | Investor presentations, central bank and international organisation research, established working paper series, top business press | Cite, cross-check numbers that carry the argument |
 | 3 | Consulting firm reports, industry associations, trade press | Cite with the publisher named, treat forecasts as their view |
 | 4 | Market research press releases, Statista, Wikipedia, blogs, SEO pages | Signpost only, find the original |
+
+## Tracing a number to its primary source
+
+Most numbers found online are copies. Before citing, try these in order, at most two searches.
+
+1. The article names its source. Search for that document directly ("[organisation] [report title] [year]").
+2. Company figures. Search "[company] investor relations [quarter or fiscal year] earnings release" or "[company] annual report [year] pdf". For US-listed firms check SEC EDGAR. Earnings call transcripts are often on the IR page as well.
+3. Market or country figures. Search the statistics office or regulator named in the article, or the original research firm's own press release.
+4. Quotes from executives. Find the earnings call, interview or official blog post where the quote was made.
+
+If the original is paywalled (for example a Bloomberg or FT story), put it on the article list for the user. Without it, cite the secondary report that summarises it, name the original and mark it "via [secondary outlet]".
 
 ## Official statistics and international data
 
@@ -68,13 +79,22 @@ McKinsey Global Institute, BCG, Bain, Deloitte Insights, PwC, Accenture research
 
 ## News and business press
 
-| Source | Note |
-|---|---|
-| Reuters, AP | Fast, factual, mostly free |
-| Financial Times, The Economist, Wall Street Journal, Bloomberg | Strong but paywalled. Use free snippets only as a pointer, the user may have library access |
-| BBC Business, The Guardian business | Free, good for context |
-| Handelsblatt, FAZ, Les Echos, El País Economía, Expansión | Country business press |
-| Jornal de Negócios, ECO, Expresso, Público, Observador, Jornal Económico | Portugal |
-| Trade press (for example TechCrunch, The Verge, Retail Dive, Grocery Dive, Skift) | Sector news, tier 3 |
+Search these before the open web. Use a domain filter or `site:` where the search tool supports it, otherwise add the outlet's name to the query. News is good for events, decisions and quotes. Trace market and company figures back to their original.
 
-News is good for recent events and quotes, weak for market figures. Trace any number in an article back to its original source.
+**Usually searchable for AI agents.** Bloomberg, CNBC, Forbes staff articles, Fortune, Harvard Business Review, Washington Post, Axios, Semafor, Handelsblatt, Nikkei Asia, TechCrunch. For Portugal Público, ECO and Jornal de Negócios. Some articles are still paywalled. If only the headline is visible, put the article on the list for the user.
+
+**Often blocked for AI agents.** These outlets refuse many AI crawlers, including Claude's. Test each one once. A domain filter that includes a blocked outlet can make the whole search fail, so test them separately. If an outlet is blocked, use its search link for the article list in step 4 of the skill.
+
+| Outlet | Strong for | Search link |
+|---|---|---|
+| New York Times | US business, tech, investigations | https://www.nytimes.com/search?query=[terms] |
+| Financial Times | Companies, finance, Europe | https://www.ft.com/search?q=[terms] |
+| Wall Street Journal | US companies, deals, markets | https://www.wsj.com/search?query=[terms] |
+| The Economist | Background, industry analysis | https://www.economist.com/search?q=[terms] |
+| Reuters | Fast facts, company news | https://www.reuters.com/site-search/?query=[terms] |
+
+The Associated Press, BBC, The Guardian, FAZ, Der Spiegel, Les Echos, El País, Expansión, Expresso and The Verge are often blocked too.
+
+An open article often names the original story, for example "first reported by the New York Times". That gives you a real headline or date for the list. Until the user provides the original, cite the article you read and mark it "via".
+
+Forbes contributor posts, company blogs and market research press releases are not leading press.
