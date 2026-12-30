@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "University AI Connector",
+  "version": "1.0.0",
+  "version_name": "v1.0",
+  "description": "Read-only AI connector for your university Outlook and Moodle accounts.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png",
+    "256": "icons/icon256.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx+hm3Q1rYbiVphMsJj6A+AjVAo+P26JAbUm1QUtKylwdhTgoyYTS9G1gkFxxSSINPnks1a4hJFTVTtcL6kkMnBr2Zc/t34ww0ua4tT2v500vJy6nhHM+CoPhIVyI+ycYWnBHd7Pqho+jGIzSX7r2CAJEXg5hQ6KOVO5Yj8kggbzoKu/uUm4z0H9F8MuRYxjKK1T8BA2IsDfOzPBlBPIySqeO8hzjSYDSfmp7Ymj2l9arVV0CmFv4Q3dMAVxyP+SlaYNPFfI7bq2FWXzQNh2LVTHbAkeVRcbgJxt0nzXk+5PG6R+SX910e8PBpUlVtGYOYMBYaHC5YNw8hrJqfY+slwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.cloud.microsoft/*",
+    "https://substrate.office.com/*",
+    "https://moodle.novasbe.pt/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": ["outlook_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "University AI Connector",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
